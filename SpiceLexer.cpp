@@ -12,7 +12,7 @@ namespace SpiceLexer {
             //std::cout << source.substr(start, current) << std::endl;
         }
 
-        tokens.emplace_back(TokenType::END, "", Literal::null(), line, 0, current);
+        tokens.emplace_back(TokenType::END, "", SpiceGrrlLiteral::Literal::null(), line, 0, current);
         return tokens;
     }
 }

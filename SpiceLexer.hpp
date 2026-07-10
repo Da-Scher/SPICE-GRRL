@@ -3,6 +3,7 @@
 #include <utility>
 
 #include "SpiceToken.hpp"
+#include "Literal.h"
 
 namespace SpiceLexer {
 	class SpiceLexer {
@@ -69,10 +70,10 @@ namespace SpiceLexer {
 		}
 
 		void addToken(TokenType type) {
-			addToken(type, Literal::null());
+			addToken(type, SpiceGrrlLiteral::Literal::null());
 		}
 
-		void addToken(const TokenType type, const Literal& literal) {
+		void addToken(const TokenType type, const SpiceGrrlLiteral::Literal& literal) {
 			std::string text = source.substr(start, current - start);
 			tokens.emplace_back(type, text, literal, line, text.length(), start);
 			std::cout << tokens.back().toString();
@@ -84,7 +85,7 @@ namespace SpiceLexer {
 		void number() {
 			while (isNumber(peek())) advance();
 
-			addToken(TokenType::NUMBER, Literal::integer(stoi(source.substr(start, current))));
+			addToken(TokenType::NUMBER, SpiceGrrlLiteral::Literal::integer(stoi(source.substr(start, current))));
 		}
 	public:
 		SpiceLexer(std::string source) : source(std::move(source)) {

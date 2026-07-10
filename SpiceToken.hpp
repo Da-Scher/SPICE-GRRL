@@ -1,29 +1,8 @@
 #pragma once
 #include <map>
 #include <utility>
-
-
-enum class LiteralKind {
-	Null,
-	Number,
-	String
-};
-
-struct Literal {
-	LiteralKind kind;
-	int number;
-	std::string string;
-
-	static Literal null() {
-		return {LiteralKind::Null, 0, "NULL"};
-	}
-	static Literal integer(int number) {
-		return {LiteralKind::Number, number, std::to_string(number)};
-	}
-	static Literal str(std::string string) {
-		return {LiteralKind::String, 0, std::move(string)};
-	}
-};
+#include <string>
+#include "Literal.h"
 
 enum TokenType {
 	
@@ -44,13 +23,13 @@ class SpiceToken {
 private:
 	TokenType type;
 	std::string lexeme;
-	Literal literal;
+	SpiceGrrlLiteral::Literal literal;
 	int line;
 	int lexemeLength;
 	int lexemeOffset;
 
 public:
-	SpiceToken(const TokenType type, std::string lexeme, Literal literal, int line, int lexemeLength, int lexemeOffset):
+	SpiceToken(const TokenType type, std::string lexeme, SpiceGrrlLiteral::Literal literal, int line, int lexemeLength, int lexemeOffset):
 		type(type), lexeme(std::move(lexeme)), literal(std::move(literal)), line(line), lexemeLength(lexemeLength), lexemeOffset(lexemeOffset)
 		{};
 	
